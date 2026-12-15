@@ -1,0 +1,4 @@
+const p=require('node-pty').spawn('claude.exe',['--safe-mode','--tools',''],{cols:112,rows:42,cwd:Object.keys(JSON.parse(require('fs').readFileSync(process.env.USERPROFILE+'/.claude.json')).projects).find(k=>require('path').basename(k)==='AI測試'),env:{...process.env,DISABLE_AUTOUPDATER:'1'}})
+const term=new (require('@xterm/headless').Terminal)({cols:112,rows:42,allowProposedApi:true});p.onData(x=>term.write(x));let txt='';setTimeout(()=>{if(!txt.includes('trust this folder')){p.write('/usage');setTimeout(()=>p.write('\r'),200)}},2800)
+p.onData(x=>{txt+=x})
+setTimeout(()=>{let s=require('node:util').stripVTControlCharacters(txt).replace(/\s+/g,' ').replace(/\S+@\S+/g,'*');console.log(Array.from({length:42},(_,i)=>term.buffer.active.getLine(i+term.buffer.active.baseY)?.translateToString(true)).filter(x=>x&&/used|limit|current|reset|session|failed|week/i.test(x)));p.write('\x1b');setTimeout(()=>p.write('\x03\x03'),400);setTimeout(()=>process.exit(),1250)},6900)

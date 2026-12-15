@@ -1,0 +1,4 @@
+const fs=require('fs'),http=require('http'),cp=require('child_process')
+fs.cpSync('dist','view',{recursive:true})
+const s=http.createServer((req,res)=>{let file=req.url.split('?')[0];if(file==='/')file='/index.html';if(!/^\/(assets\/[\w.-]+|index.html|preview.json)$/.test(file)||!fs.existsSync('view'+file))return res.writeHead(404).end();res.setHeader('content-type',({'js':'application/javascript','html':'text/html','css':'text/css','json':'application/json'})[file.split('.').pop()]||'application/octet-stream');res.end(fs.readFileSync('view'+file))})
+s.listen(5173,'127.0.0.1',()=>cp.execFile('node',['inspect.js'],(e,out)=>{console.log(e||out.split('\n').filter(x=>x.includes('true')||x.includes('辦公室')));cp.execFile('node',['node_modules/impeccable/cli/bin/cli.js','detect','--json',...[0,1,2,3,4,5,6].map(i=>'http://127.0.0.1:5173/?'+i)],(e,out,err)=>{console.log(out,err);if(e)process.exitCode=e.code;s.close()})}))

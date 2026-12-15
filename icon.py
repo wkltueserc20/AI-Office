@@ -1,0 +1,10 @@
+from PIL import Image,ImageDraw
+i=Image.new('RGBA',(512,512))
+p=ImageDraw.Draw(i)
+p.rounded_rectangle((0,0,511,511),120,'#153e38')
+for x in (132,380):p.ellipse((x-60,88,x+60,208),'#ffc075')
+p.rounded_rectangle((80,125,432,413),140,'#ffc075')
+for x in (191,321):p.ellipse((x-14,237,x+14,276),'#153e38')
+p.ellipse((191,277,321,369),'#fff1d4')
+p.rounded_rectangle((229,292,283,323),15,'#153e38')
+i.save('icon.png')
