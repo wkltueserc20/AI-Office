@@ -51,3 +51,9 @@ main.cjs 處理系統匣、視窗、通知及定時更新。preload.cjs 暴露�
 ## 每日裝飾
 
 裝飾店自 2026-12-15 起按台灣日期每天上架一件，較早商品可翻頁補買。裝飾用星星解鎖，擺在辦公室中間窗台，一次展示一件。每日新品由本機日期算出，不需網路或排程。
+
+## GitHub Pages 互動展示
+
+https://wkltueserc20.github.io/ai-office/
+
+執行 npm run demo 後，以 node demo-test.js 驗證 dist-demo。只發布 dist-demo 和授權文字至網站的 public/ai-office/。勿發布 view、測試截圖、資料庫或工作目錄。主站的 Workbox 排除 ai-office 路徑，避免接管子頁。示範數值由 demo.ts 在瀏覽器生成，重新整理即清除遊戲與設定。桌面版使用原有的 npm run build。

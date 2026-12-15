@@ -5,6 +5,7 @@
   "description": "Local AI quota monitor",
   "main": "main.cjs",
   "scripts": {
+    "demo": "vite build --config demo.config.mjs --mode demo --outDir dist-demo --base ./ --target es2022",
     "build": "vite build --base ./ --target chrome140",
     "start": "electron .",
     "package": "npm run build && electron-builder --win && npm run deploy",

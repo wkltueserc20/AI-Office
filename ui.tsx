@@ -41,7 +41,10 @@ function QuotaTrend({pts,label}){
  })}
  </svg></div>
 }
-const api=window.office,run=api?.run,mini=location.hash==='#mini'
+import {makeDemo} from './demo'
+const demo=import.meta.env.MODE==='demo'
+const api=demo?makeDemo():window.office,run=api?.run,mini=!demo&&location.hash==='#mini'
+if(demo)document.title='AI Office · 互動展示'
 const pages=['辦公室','監控總覽','用量分析','工作階段','帳號管理','通知中心','系統設定'],icons=[House,PanelsTopLeft,ChartNoAxesCombined,History,Users,Bell,Settings2]
 const keys=['codex','agy','claude'],names=['Codex','Antigravity','Claude Code'],who=k=>names[keys.indexOf(k)]||'巡邏'
 const num=n=>n.toLocaleString('en-US'),date=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),time=t=>t?new Date(t).toLocaleString('sv-SE',{timeZone:'Asia/Taipei'}).slice(5,16):'—',short=t=>time(t).slice(-5),period=p=>p==='weekly'?'每週':p==='5h'?'5 小時':p
@@ -53,10 +56,10 @@ function Pop({close,children}){
  return <dialog ref={el} onCancel={close} aria-label="服務資訊"><button className="close" aria-label="關閉" onClick={close}><X/></button>{children}</dialog>
 }
 function App(){
- const [s,set]=use(null),[page,go]=use(api?0:Number(location.search.slice(1))||0),[detail,open]=use(-1),[now,tick]=use(Date.now()),[filter,filterBy]=use('all'),[days,range]=use(7),[msg,note]=use(''),[count,more]=use(15),[mobile,expand]=use(false)
- useEffect(()=>{if(api){api.listen(set);run('read').then(set)}else fetch('./preview.json').then(x=>x.json()).then(set)
+ const [s,set]=use(null),[page,go]=use(api&&!demo?0:/^[?][0-6]$/.test(location.search)?Number(location.search.slice(1)):0),[detail,open]=use(-1),[now,tick]=use(Date.now()),[filter,filterBy]=use('all'),[days,range]=use(7),[msg,note]=use(''),[count,more]=use(15),[mobile,expand]=use(false)
+ useEffect(()=>{if(demo||api){api.listen(set);run('read').then(set)}else fetch('./preview.json').then(x=>x.json()).then(set)
  let i=setInterval(()=>tick(Date.now()),10000);return()=>clearInterval(i)},[])
- useEffect(()=>{let close=e=>{if(e.key==="Escape"||window.innerWidth>1060)expand(false)};window.addEventListener("keydown",close);window.addEventListener("resize",close);return()=>{window.removeEventListener("keydown",close);window.removeEventListener("resize",close)}},[]);if(!s)return <main>正在讀取本機紀錄…</main>
+ useEffect(()=>{let close=e=>{if(e.key==="Escape"||window.innerWidth>1060)expand(false)};window.addEventListener("keydown",close);window.addEventListener("resize",close);return()=>{window.removeEventListener("keydown",close);window.removeEventListener("resize",close)}},[]);if(!s)return <main>正在載入辦公室…</main>
  const {settings:p,sessions,history,services,events}=s,save=v=>api?run('save',v):set({...s,settings:{...p,...v}}),close=()=>open(-1),nav=n=>{go(n);expand(false);close();window.scrollTo(0,0)}
  const night=p.theme==='dark'||((!p.theme||p.theme==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)
  const rows=keys.map((k,i)=>{
@@ -82,11 +85,11 @@ function App(){
  function usage(n){
  let daily=Array.from({length:n},(_,i)=>{let d=date(now-(n-i-1)*864e5);return {d,v:sum((page===0?sessions:filtered).map(a=>a.days[d]||0))}})
  let max=Math.max(1,...daily.map(x=>x.v))
- return <section><div className="line"><h2>本機 Token 用量</h2><small>近 {n} 天</small></div><div className="big">{num(sum(daily.map(x=>x.v)))}</div>
+ return <section><div className="line"><h2>{demo?'模擬':'本機'} Token 用量</h2><small>近 {n} 天</small></div><div className="big">{num(sum(daily.map(x=>x.v)))}</div>
  <div className="bars">{daily.map(x=><div key={x.d} title={x.d+' · '+num(x.v)}><div style={{height:(x.v/max*100)+'%'}}/></div>)}</div><div className="line"><small>{daily[0].d.slice(5)}</small><small>今天</small></div>
- <small>依本機工作紀錄加總，含快取。未含 Antigravity。</small></section>
+ <small>{demo?'以模擬的 Codex 和 Claude Code 工作紀錄加總。':'依本機工作紀錄加總，含快取。未含 Antigravity。'}</small></section>
  }
- const selector=<label className="group">來源<select aria-label="篩選本機紀錄" value={filter} onChange={e=>filterBy(e.target.value)}><option value="all">全部本機紀錄</option><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+ const selector=<label className="group">來源<select aria-label="篩選本機紀錄" value={filter} onChange={e=>filterBy(e.target.value)}><option value="all">{demo?'全部示範紀錄':'全部本機紀錄'}</option><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
  function trend(x){
  if(!x.g)return <section key={x.k}>{title(x)}<p>尚無可分析的額度快照。</p></section>
  let data=history.filter(h=>h.k===x.k&&h.acct===x.r.acct&&h.at>now-days*864e5).reverse()
@@ -104,8 +107,8 @@ function App(){
  return <div className={'shell '+(night?'dark':'')}>
  <aside className={mobile?'show':''}><div className="brand"><img src={icon} alt=""/>AI Office<button aria-label="關閉導覽" onClick={()=>expand(false)}><X/></button></div>
  <nav aria-label="主要分頁">{pages.map((label,i)=>{let Icon=icons[i];return <button key={i} aria-current={i===page?'page':undefined} onClick={()=>nav(i)}><Icon/>{label}</button>})}</nav>
- <footer><small><Database/> 本機儲存</small><button onClick={()=>run('mini')}><PictureInPicture2/>迷你視窗</button></footer></aside>
- <main inert={mobile||undefined}><header><button className="hamb" aria-label="開啟導覽" onClick={()=>expand(true)}><Menu/></button><div><h1>{pages[page]}</h1><small>{p.pause?'已暫停自動監控':s.busy?'正在巡邏…':'上次巡邏 '+ago(recent?.t,now)} · {valid.length}/3 站有近期讀數</small></div>
+ {demo?<footer><small>互動展示 · 模擬資料</small></footer>:<footer><small><Database/> 本機儲存</small><button onClick={()=>run('mini')}><PictureInPicture2/>迷你視窗</button></footer>}</aside>
+ <main inert={mobile||undefined}><header><button className="hamb" aria-label="開啟導覽" onClick={()=>expand(true)}><Menu/></button><div><h1>{pages[page]}</h1><small>{demo?'展示版 · 模擬資料':p.pause?'已暫停自動監控':s.busy?'正在巡邏…':'上次巡邏 '+ago(recent?.t,now)}{!demo&&<> · {valid.length}/3 站有近期讀數</>}</small></div>
  <button className="theme" aria-label="切換明暗" onClick={()=>save({theme:night?'light':'dark'})}>{night?<Sun/>:<Moon/>}</button>
  <button className="primary" disabled={s.busy} onClick={()=>run('refresh')}><RefreshCw/>{s.busy?'巡邏中':'立即巡邏'}</button></header>
  {s.scanning||s.fail?<p role="status">{s.scanning?'正在統計本機工作階段…':'部分工作紀錄無法解析，統計可能不完整。'}</p>:null}
@@ -118,17 +121,19 @@ function App(){
  {page===2&&<><div className="tools">{selector}<label className="group">期間<select aria-label="分析天數" value={days} onChange={e=>range(+e.target.value)}>{[1,7,30].map(n=><option value={n} key={n}>近 {n} 天</option>)}</select></label><button onClick={()=>exportFile('export')}><ArrowDownToLine/>匯出額度 CSV</button></div>{usage(days)}{rows.map(trend)}</>}
  {page===3&&<section><div className="line"><h2>{filtered.length} 個工作階段</h2>{selector}</div><p>僅顯示活動時間、匿名編號及本機 Token 統計。無法據此確認任務是否仍在執行。</p>{filtered.slice(0,count).map(a=><div className="event" key={a.key}><Activity/><span>{who(a.name)} · {a.key.slice(0,6)}<small>{time(a.time)} · {({task_complete:'已完成',turn_aborted:'已中止',task_started:'開始',token_count:'用量更新',assistant:'模型回覆'})[a.state]}</small></span><b>{num(sum(Object.values(a.days)))}</b></div>)}{count<filtered.length&&<button onClick={()=>more(count+25)}>載入更多</button>}</section>}
  {page===4&&rows.map(x=><section key={x.k}><h2>{names[x.i]}</h2><p>{x.i===0?'目前或上次讀取的帳號雜湊 · '+(x.r.acct||'未知'):'依本機來源彙整，無法辨別帳號切換。'}</p><label className="setting">顯示別名<input maxLength="16" placeholder={names[x.i]} value={p[x.k+'alias']||''} onChange={e=>save({[x.k+'alias']:e.target.value})}/></label>{x.i===0&&[...new Set(history.filter(h=>h.k===x.k).map(h=>h.acct))].map(id=><p key={id}>{id} · {history.filter(h=>h.acct===id).length} 筆額度快照</p>)}</section>)}
- {page===5&&<><section>{toggle('Windows 桌面通知','notify',true)}<label className="setting">剩餘額度提醒<select value={(p.limits||[5,15,30]).join(',')} onChange={e=>save({limits:e.target.value.split(',').map(Number)})}>{['5,15,30','5,10,20','5,10','5'].map(v=><option key={v} value={v}>{v.split(',').reverse().join('%、')}%</option>)}</select></label><p>跨越門檻、確認回補、需要登入或連續三次失敗時提醒。</p></section>{eventList(events)}</>}
- {page===6&&<><section><h2>巡邏與桌面</h2><label className="setting">外觀<select value={p.theme||"system"} onChange={e=>save({theme:e.target.value})}><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select></label><label className="setting">自動巡邏<select value={p.interval||5} onChange={e=>save({interval:+e.target.value})}>{[3,5,10,15,30].map(n=><option key={n} value={n}>每 {n} 分鐘</option>)}</select></label>
+ {page===5&&<>{!demo&&<section>{toggle('Windows 桌面通知','notify',true)}<label className="setting">剩餘額度提醒<select value={(p.limits||[5,15,30]).join(',')} onChange={e=>save({limits:e.target.value.split(',').map(Number)})}>{['5,15,30','5,10,20','5,10','5'].map(v=><option key={v} value={v}>{v.split(',').reverse().join('%、')}%</option>)}</select></label><p>跨越門檻、確認回補、需要登入或連續三次失敗時提醒。</p></section>}{eventList(events)}</>}
+ {page===6&&<><section><h2>巡邏與桌面</h2><label className="setting">外觀<select value={p.theme||"system"} onChange={e=>save({theme:e.target.value})}><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select></label>{demo?<>{toggle('只顯示資料','plain')}{toggle('暫停角色動畫','freeze')}<p>這是模擬資料，遊戲與設定只在本次瀏覽期間保留。</p><button onClick={()=>location.reload()}>重新開始展示</button></>:<><label className="setting">自動巡邏<select value={p.interval||5} onChange={e=>save({interval:+e.target.value})}>{[3,5,10,15,30].map(n=><option key={n} value={n}>每 {n} 分鐘</option>)}</select></label>
  {toggle('暫停自動監控','pause')}{toggle('登入 Windows 時啟動','startup')}{toggle('只顯示資料','plain')}{toggle('暫停角色動畫','freeze')}
  <label className="setting">迷你視窗不透明度<input type="range" min=".55" max="1" step=".05" value={p.opacity||1} onChange={e=>save({opacity:+e.target.value})}/></label>
- <button onClick={()=>run('mini')}>切換迷你視窗</button></section>
- <section><h2>Claude Code 額度串接</h2>{toggle('巡邏時自動查詢 Claude /usage','autoClaude',true)}<p>已設定查詢目錄時，會短暫啟動背景 CLI 讀取額度。未列出的週期沒有讀數。</p><p>{s.linked?'已接上狀態列。使用 Claude Code 時也會接收額度回報。':'選用。AI Office 會備份並接管 Claude 狀態列，只儲存額度與重置時間。可在此還原。'}</p><button onClick={()=>open(3)}>{s.linked?'還原狀態列':'設定串接'}</button></section>
- <section><h2>本機資料</h2><p>資料庫位於 %LOCALAPPDATA%\\AI-Office。額度與通知保留 95 天，畫面及 CSV 提供最近 31 天，最多三萬筆。工作統計另存於本機快取。</p><div className="tools"><button onClick={()=>exportFile('backup')}>備份資料庫</button><button onClick={()=>run('quit')}>結束 AI Office</button></div></section></>}
+ <button onClick={()=>run('mini')}>切換迷你視窗</button></>}</section>
+ {!demo&&<><section><h2>Claude Code 額度串接</h2>{toggle('巡邏時自動查詢 Claude /usage','autoClaude',true)}<p>已設定查詢目錄時，會短暫啟動背景 CLI 讀取額度。未列出的週期沒有讀數。</p><p>{s.linked?'已接上狀態列。使用 Claude Code 時也會接收額度回報。':'選用。AI Office 會備份並接管 Claude 狀態列，只儲存額度與重置時間。可在此還原。'}</p><button onClick={()=>open(3)}>{s.linked?'還原狀態列':'設定串接'}</button></section>
+ <section><h2>本機資料</h2><p>資料庫位於 %LOCALAPPDATA%\\AI-Office。額度與通知保留 95 天，畫面及 CSV 提供最近 31 天，最多三萬筆。工作統計另存於本機快取。</p><div className="tools"><button onClick={()=>exportFile('backup')}>備份資料庫</button><button onClick={()=>run('quit')}>結束 AI Office</button></div></section></>}</>}
  {detail===3&&<Pop close={close}><h2>{s.linked?'還原原有指令？':'啟用本機狀態列串接？'}</h2><p>將修改 Claude 的 settings.json 中的 statusLine。請先關閉正在修改設定的編輯器，操作後重啟 Claude Code。移除 AI Office 前請先還原。</p><button className="primary" onClick={async()=>{let ok=await run('bridge');close();note(ok?'已更新，請重新啟動 Claude Code':'無法安全變更，請檢查狀態列設定')}}>確認變更</button></Pop>}
  {x&&<Pop close={close}>{title(x)}<p>{['Codex App Server','agy usage',x.r.source||'Claude Code'][x.i]} · {time(x.r.at)}</p>{group(x)}{meters(x)}{x.g?.b.map(b=><p key={b.period}>{period(b.period)} · 剩餘 {b.left}% · 重置 {time(b.reset)}</p>)}<p>{x.a?'本機最近活動 '+time(x.a.time):'尚無本機活動資料'}</p><button onClick={()=>nav(2)}>檢視用量分析<ChevronRight/></button></Pop>}
  {msg&&<button role="status" className="toast" onClick={()=>note('')}>{msg}<X/></button>}
  </main></div>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
+
 

@@ -33,7 +33,7 @@ const empty={coins:0,visits:[],coffee:[],drink:false,owned:[0],rug:0,hat:false,d
 const today=taipeiDay
 function initial(progress){
  let data
- try{data=JSON.parse(localStorage.getItem('cat-office-v1')||'{}')}catch{data={}}
+ try{data=import.meta.env.MODE==='demo'?{}:JSON.parse(localStorage.getItem('cat-office-v1')||'{}')}catch{data={}}
  if(progress)data=progress
  return {...empty,...data,...(data.day!==today()?{day:today(),visits:[],coffee:[]}:{}),drink:!!data.drink}
 }
@@ -96,7 +96,7 @@ export default function Playroom({rows,select,paused,freeze,busy,now,progress,st
  try{let ctx=audio.current||=new AudioContext();ctx.resume()
  ;(high?[523,659,784]:[392]).forEach((freq,i)=>{let o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime+i*.08;o.frequency.value=freq;o.type='triangle';o.connect(a);a.connect(ctx.destination);a.gain.setValueAtTime(.045,t);a.gain.exponentialRampToValueAtTime(.0001,t+.17);o.start(t);o.stop(t+.18)})}catch{}
  }
- useEffect(()=>{if(JSON.stringify(progress)!==JSON.stringify(g))storeGame(g);try{localStorage.setItem('cat-office-v1',JSON.stringify(g))}catch{}},[g])
+ useEffect(()=>{if(JSON.stringify(progress)!==JSON.stringify(g))storeGame(g);if(import.meta.env.MODE!=='demo')try{localStorage.setItem('cat-office-v1',JSON.stringify(g))}catch{}},[g])
  useEffect(()=>{if(g.day!==today())patch({day:today(),visits:[],coffee:[]})},[now])
  useEffect(()=>{if(hint){let id=setTimeout(()=>setHint(''),4000);return()=>clearTimeout(id)}},[hint])
  useEffect(()=>{if(modal){inputs.current.clear();dlg.current?.showModal()}},[modal])
