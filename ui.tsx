@@ -58,7 +58,9 @@ function Pop({close,children}){
 function App(){
  const [s,set]=use(null),[page,go]=use(api&&!demo?0:/^[?][0-6]$/.test(location.search)?Number(location.search.slice(1)):0),[detail,open]=use(-1),[now,tick]=use(Date.now()),[filter,filterBy]=use('all'),[days,range]=use(7),[msg,note]=use(''),[count,more]=use(15),[mobile,expand]=use(false)
  useEffect(()=>{if(demo||api){api.listen(set);run('read').then(set)}else fetch('./preview.json').then(x=>x.json()).then(set)
- let i=setInterval(()=>tick(Date.now()),10000);return()=>clearInterval(i)},[])
+ const media=matchMedia('(prefers-color-scheme: dark)'),refresh=()=>tick(Date.now())
+ media.addEventListener('change',refresh)
+ let i=setInterval(refresh,10000);return()=>{clearInterval(i);media.removeEventListener('change',refresh)}},[])
  useEffect(()=>{let close=e=>{if(e.key==="Escape"||window.innerWidth>1060)expand(false)};window.addEventListener("keydown",close);window.addEventListener("resize",close);return()=>{window.removeEventListener("keydown",close);window.removeEventListener("resize",close)}},[]);if(!s)return <main>正在載入辦公室…</main>
  const {settings:p,sessions,history,services,events}=s,save=v=>api?run('save',v):set({...s,settings:{...p,...v}}),close=()=>open(-1),nav=n=>{go(n);expand(false);close();window.scrollTo(0,0)}
  const night=p.theme==='dark'||((!p.theme||p.theme==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)
@@ -109,7 +111,7 @@ function App(){
  <nav aria-label="主要分頁">{pages.map((label,i)=>{let Icon=icons[i];return <button key={i} aria-current={i===page?'page':undefined} onClick={()=>nav(i)}><Icon/>{label}</button>})}</nav>
  {demo?<footer><small>互動展示 · 模擬資料</small></footer>:<footer><small><Database/> 本機儲存</small><button onClick={()=>run('mini')}><PictureInPicture2/>迷你視窗</button></footer>}</aside>
  <main inert={mobile||undefined}><header><button className="hamb" aria-label="開啟導覽" onClick={()=>expand(true)}><Menu/></button><div><h1>{pages[page]}</h1><small>{demo?'展示版 · 模擬資料':p.pause?'已暫停自動監控':s.busy?'正在巡邏…':'上次巡邏 '+ago(recent?.t,now)}{!demo&&<> · {valid.length}/3 站有近期讀數</>}</small></div>
- <button className="theme" aria-label="切換明暗" onClick={()=>save({theme:night?'light':'dark'})}>{night?<Sun/>:<Moon/>}</button>
+ <button className="theme" aria-label="切換明暗" title={night?'切換至淺色':'切換至深色'} aria-pressed={night} onClick={()=>save({theme:night?'light':'dark'})}>{night?<Sun/>:<Moon/>}</button>
  <button className="primary" disabled={s.busy} onClick={()=>run('refresh')}><RefreshCw/>{s.busy?'巡邏中':'立即巡邏'}</button></header>
  {s.scanning||s.fail?<p role="status">{s.scanning?'正在統計本機工作階段…':'部分工作紀錄無法解析，統計可能不完整。'}</p>:null}
  {page===0&&<>

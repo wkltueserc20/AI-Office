@@ -1,0 +1,50 @@
+/* Resolve the Astryx Neutral light-dark pairs at the active shell, since
+   transpiling light-dark() on :root freezes its values before .dark exists. */
+html body,html .shell{
+ color-scheme:light;
+ --color-background-body:#f1f4f7;
+ --color-background-surface:#fff;
+ --color-neutral:#0536591a;
+ --color-text-primary:#0a1317;
+ --color-text-secondary:#445564;
+ --color-text-accent:#0064e0;
+ --color-overlay:#01122866;
+}
+html .shell.dark{
+ color-scheme:dark;
+ --color-background-body:#111112;
+ --color-background-surface:#1f1f22;
+ --color-neutral:#dfe2e533;
+ --color-text-primary:#dfe2e5;
+ --color-text-secondary:#b0b5bb;
+ --color-text-accent:#3e9efb;
+ --color-overlay:#11111299;
+}
+.shell dialog[open]{
+ color:var(--ink);background-color:var(--surface);
+ max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
+ box-shadow:0 16px 46px #0003;
+}
+.shell dialog::backdrop{background:#01122866}
+.shell.dark dialog::backdrop{background:#11111299}
+.shell dialog h2{padding-right:40px}
+.shell dialog .close{background:var(--surface);width:40px;height:44px;justify-content:center;padding:0}
+.shell dialog .close:hover{background:var(--tint)}
+body:has(dialog[open]){overflow:hidden}
+.shell header .theme{display:flex;justify-content:center;width:42px;height:44px;padding:0}
+.shell header .primary{margin-left:0}
+@media(max-width:380px){
+ .shell header{gap:5px}
+ .shell header .primary svg{display:none}
+ .shell header .primary{padding-inline:9px}
+ .shell header h1{font-size:19px}
+}
+.shell .daily-decor{border-color:var(--line);background:var(--color-background-body)}
+.shell .daily-decor small{opacity:1}
+.shell dialog:has(.daily-decor){--pad:28px;scroll-padding-top:68px}
+.shell dialog:has(.daily-decor) .close{position:sticky;float:right;top:0;right:auto;z-index:3;margin:-8px 0 0}
+.shell dialog:has(.daily-decor) h2{
+ position:sticky;top:calc(-1 * var(--pad));z-index:2;
+ background:var(--surface);padding:var(--pad) 42px 12px 0;margin-top:calc(-1 * var(--pad));
+}
+@media(max-width:540px){.shell dialog:has(.daily-decor){--pad:18px}}

@@ -3,6 +3,10 @@ export default {
  publicDir:false,
  plugins:[{
   name:'demo-sprite-compression',enforce:'pre',
+  transformIndexHtml:{
+   order:'pre',
+   handler(html){return html.replace('</head>','<link rel="stylesheet" href="./demo.css"></head>')}
+  },
   async load(id){
    if(!/\/sprites\/(team\.png|team\/\w+\/00-idle\.png)\?inline$/.test(id))return
    const file=id.split('?')[0]
