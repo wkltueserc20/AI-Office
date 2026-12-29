@@ -12,7 +12,8 @@ function notify(body){if(state.settings.notify!==false&&Notification.isSupported
 function refresh(){if(!state.busy){last=Date.now();patrol(push,notify).catch(()=>log('all','巡邏失敗'))}}
 function show(){if(!main)return;if(main.isMinimized())main.restore();main.show();main.focus();push()}
 function open(small=false){
- const win=new BrowserWindow({title:'AI Office',icon,show:false,autoHideMenuBar:true,width:small?330:1340,height:small?268:910,minWidth:320,minHeight:small?220:480,alwaysOnTop:small,frame:!small,backgroundColor:'#f5f6f8',webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}})
+ const bg=state.settings.theme==='dark'?'#111112':'#f1f4f7'
+ const win=new BrowserWindow({title:'AI Office',icon,show:false,autoHideMenuBar:true,width:small?330:1340,height:small?268:910,minWidth:320,minHeight:small?220:480,alwaysOnTop:small,frame:!small,backgroundColor:bg,webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}})
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault())
  win.loadFile(path.join(__dirname,'dist/index.html'),{hash:small?'mini':''})
  win.once('ready-to-show',()=>{win.show();push()})

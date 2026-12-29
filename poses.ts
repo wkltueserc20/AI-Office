@@ -39,7 +39,7 @@ export function frame(h,i,f,live,drink=false){
  return clip[Math.floor(u*clip.length)]
 }
 export function effects(c,x,y,i,h,f,flip){
- const {t,u,show,cheer,sleep,wave}=motion(h,i,f)
+ const {t,u,kind,v,show,cheer,sleep,wave}=motion(h,i,f)
  if(!f)return
  c.save();c.translate(x,y);c.scale(flip?-1:1,1)
  function dot(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -51,6 +51,7 @@ export function effects(c,x,y,i,h,f,flip){
  if(i===0){
  let a=s*tau,b=Math.cos(a)*32,d=Math.sin(a)*11-28-11*s
  c.save();c.translate(b,d);c.rotate(a*2);dot(-4,-1,8,3,'#245c42');dot(-2,-2,6,3,'#6ac446');dot(-1,-1,5,1,'#ecff89');c.restore()
+ if(j%2===0)glint(b*.7,d-3,'#b8ff8a')
  }else if(i===1){
  let a=19+s*28,b=-33-12*s+Math.sin(s*9+t*5)*1.8
  let w=Math.round(2.7*Math.sin(s*Math.PI)+1)
@@ -61,10 +62,12 @@ export function effects(c,x,y,i,h,f,flip){
  }else if(i===2){
  let a=21+20*s+Math.sin(11*s)*3,d=-31-15*s,w=Math.round(2+s*2)
  c.beginPath();c.arc(a,d,w,0,tau);c.fillStyle='#67daf6aa';c.fill();c.strokeStyle='#ecffff';c.lineWidth=.85;c.stroke();dot(a-1,d-w+1,2,1,'white')
+ if(j%3===0)dot(a+1,d+w-2,1,1,'#d4f8ff')
  }else{
  const a=j*tau/6+t*.4,k=21+Math.sin(j+t*9)*2
  c.save();c.translate(k*Math.cos(a),-21+k*Math.sin(a));c.rotate(a)
  for(const w of [2.7,1]){c.beginPath();c.moveTo(-2,0);c.lineTo(4,2);c.lineTo(3,-2);c.lineTo(10,0);c.strokeStyle=w===1?'#fffccb':'#ffb725';c.lineWidth=w;c.stroke()}c.restore()
+ if(j%2===0)glint((k+4)*Math.cos(a+.3),-21+(k+4)*Math.sin(a+.3),'#fff4a6')
  }
  }}
  if(cheer||wave){
@@ -77,6 +80,17 @@ export function effects(c,x,y,i,h,f,flip){
  c.globalAlpha=sleep
  for(let j=0;j<2;j++){let a=i===3?16:24,b=-39-((t*7+j*7)%14);dot(a,b,5,1,'#273451');dot(a,b+4,5,1,'#273451')
  for(let k=1;k<4;k++)dot(a+4-k,b+k,1,1,'#273451')}
+ }
+ if(v&&kind===7){
+ c.globalAlpha=v
+ const a=i===3?14:22
+ dot(a,-46,3,7,'#e84845');dot(a+1,-45,1,4,'#fff4d8');dot(a,-37,3,3,'#e84845')
+ }
+ if(v&&kind===9){
+ c.globalAlpha=v*.92
+ const bx=i===3?15:23,by=-46+Math.sin(t*5)*1.5
+ dot(bx-5,by-3,13,7,'#38283b');dot(bx-4,by-2,11,5,'#fff9e6')
+ for(let j=0;j<3;j++)dot(bx-2+j*3,by,2,2,Math.floor(t*4)%3===j?'#199879':'#9ea8b2')
  }
  c.restore()
 }
