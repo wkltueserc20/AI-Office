@@ -48,6 +48,7 @@
   "devDependencies": {
     "@astryxdesign/core": "^0.7.24",
     "@fontsource-variable/noto-sans-tc": "^5.3.2",
+    "@number-flow/react": "^0.6.2",
     "electron": "^42.11.18",
     "electron-builder": "^26.18.0",
     "impeccable": "^4.13.14",
