@@ -269,7 +269,7 @@ function App(){
  const sourceSegment=<div className="segmented" role="group" aria-label="篩選本機紀錄">
   {[['all',demo?'全部示範':'全部'],['codex','Codex'],['claude','Claude Code']].map(([v,l])=><button key={v} className={filter===v?'on':''} onClick={()=>filterBy(v)}>{l}</button>)}
  </div>
- const chartAccents=['#15997a','#4674d6','#d4683f']
+ const chartAccents=['#15997a','#d4683f','#4674d6']
  function trend(x){
  if(!x.g)return <section key={x.k}>{title(x)}<p>尚無可分析的額度快照。</p></section>
  let data=history.filter(h=>h.k===x.k&&h.acct===x.r.acct&&h.at>now-days*864e5).reverse()

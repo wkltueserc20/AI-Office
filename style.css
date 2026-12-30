@@ -169,8 +169,8 @@ section,dialog{
 article{padding:20px 22px 12px;display:flex;flex-direction:column;min-width:0;position:relative;transition:background .16s}
 article::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;opacity:.78}
 article.st0::before{background:linear-gradient(90deg,#148a72,#47c8a5)}
-article.st1::before{background:linear-gradient(90deg,#3660c4,#6ba0f8)}
-article.st2::before{background:linear-gradient(90deg,#b8542e,#eb8e5c)}
+article.st1::before{background:linear-gradient(90deg,#b8542e,#eb8e5c)}
+article.st2::before{background:linear-gradient(90deg,#3660c4,#6ba0f8)}
 article:hover{background:color-mix(in srgb,var(--tint) 24%,var(--surface))}
 article+article{border-left:1px solid var(--line)}
 
@@ -178,11 +178,11 @@ article+article{border-left:1px solid var(--line)}
 .title strong{font-size:16.5px;overflow-wrap:anywhere}
 .headMark{display:inline-flex;align-items:center;gap:9px}
 .avatarMark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden;border:1px solid #ffffff30;box-shadow:0 2px 6px #0000001e;background:linear-gradient(135deg,#d8f5ea,#8adcc0)}
-.avatarMark.m1{background:linear-gradient(135deg,#dbe9ff,#99befa)}
-.avatarMark.m2{background:linear-gradient(135deg,#ffe5d4,#f5b28c)}
+.avatarMark.m1{background:linear-gradient(135deg,#ffe5d4,#f5b28c)}
+.avatarMark.m2{background:linear-gradient(135deg,#dbe9ff,#99befa)}
 .dark .avatarMark{background:linear-gradient(135deg,#18473c,#0e2e27);border-color:#52dfb033}
-.dark .avatarMark.m1{background:linear-gradient(135deg,#1d335c,#122240);border-color:#6fb4ff33}
-.dark .avatarMark.m2{background:linear-gradient(135deg,#522818,#36190e);border-color:#ff9f6e33}
+.dark .avatarMark.m1{background:linear-gradient(135deg,#522818,#36190e);border-color:#ff9f6e33}
+.dark .avatarMark.m2{background:linear-gradient(135deg,#1d335c,#122240);border-color:#6fb4ff33}
 .avatarMark img{width:28px;height:28px;object-fit:contain;image-rendering:auto;transform:translateY(1px)}
 .avatarMark.sm{width:24px;height:24px;border-radius:7px}
 .avatarMark.sm img{width:21px;height:21px}
@@ -234,8 +234,8 @@ meter::-webkit-meter-optimum-value{background:var(--bar);border-radius:999px;tra
 .overviewCard{position:relative;overflow:hidden}
 .overviewCard::before{content:'';position:absolute;inset:0 auto 0 0;width:4px}
 .overviewCard.st0::before{background:#199879}
-.overviewCard.st1::before{background:#4571d6}
-.overviewCard.st2::before{background:#c95c34}
+.overviewCard.st1::before{background:#c95c34}
+.overviewCard.st2::before{background:#4571d6}
 .subMeta{margin:8px 0 12px}
 .groupBox{padding:14px 16px;border-radius:14px;background:var(--color-background-body);border:1px solid var(--line)}
 .groupBox h3{margin:0 0 8px}
@@ -261,21 +261,21 @@ meter::-webkit-meter-optimum-value{background:var(--bar);border-radius:999px;tra
 .bars>div{flex:1;display:flex;align-items:end;border-bottom:1px solid var(--line);cursor:pointer;height:100%}
 .barStack{width:100%;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;transition:height .32s cubic-bezier(.22,1,.36,1),filter .15s}
 .barStack .segCodex{background:linear-gradient(180deg,#26a887,#168369);display:block;width:100%}
-.barStack .segClaude{background:linear-gradient(180deg,#ea8759,#c95d34);display:block;width:100%}
+.barStack .segClaude{background:linear-gradient(180deg,#5b94f0,#3a68c7);display:block;width:100%}
 .bars>div.hovered .barStack,.bars>div:hover .barStack{filter:brightness(1.12);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 35%,transparent)}
 .usageFootRow{margin-top:10px;gap:8px}
 .usageFoot{display:block}
 .legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
 .legDot{width:8px;height:8px;border-radius:3px;display:inline-block}
 .legDot.codex{background:#1e9678}
-.legDot.claude{background:#d96e43;margin-left:6px}
+.legDot.claude{background:#4a7de0;margin-left:6px}
 
 /* Weekly Recap & 24h Heatmap */
 .recapCard h2{display:flex;align-items:center;gap:7px}
 .recapCard h2 svg{color:#e06f2b}
 .splitBar{height:10px;border-radius:999px;overflow:hidden;display:flex;background:var(--line);margin:14px 0 6px}
 .splitBar .segCodex{background:#1c9678;height:100%;display:block}
-.splitBar .segClaude{background:#d96e43;height:100%;display:block}
+.splitBar .segClaude{background:#4a7de0;height:100%;display:block}
 .heatLabel{margin:14px 0 8px}
 .heatmap{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;padding-bottom:18px}
 .hcell{height:24px;border-radius:4px;background:var(--color-background-body);border:1px solid var(--line);position:relative}

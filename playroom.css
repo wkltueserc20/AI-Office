@@ -123,8 +123,8 @@ body:has(.bigroom) aside,body:has(.bigroom) main>:not(.floor,dialog),body:has(.b
 .gauges b{display:flex;align-items:center;justify-content:center;gap:4px;color:#fff8e8;font-weight:750;min-width:0}
 .gauges b .dot{width:6px;height:6px;border-radius:50%;flex:none}
 .gauges b .d0{background:#52dfb0}
-.gauges b .d1{background:#6fb4ff}
-.gauges b .d2{background:#ff9f6e}
+.gauges b .d1{background:#ff9f6e}
+.gauges b .d2{background:#6fb4ff}
 .hot .gauges small{display:inline;margin-left:3px;color:#ffd68e;font-size:11px}
 .gauge{display:grid;grid-template-columns:auto 1fr 3.55em;gap:5px;align-items:center;font-size:.92em;color:#ffb4ae}
 .gauge.mana{color:#a9dfff}

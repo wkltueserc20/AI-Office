@@ -100,12 +100,12 @@ export function world(canvas){
  box(-23,110,46,7,['#356c65','#445578','#6a4160'][i])
  box(-18,94,36,20,'#405267');r(-16,96,32,2,'#728994');r(-16,111,32,2,'#293549')
  box(-20,113,40,3,'#97b6b0')
- const badgeCol=['#9cf5ce','#9fd6ff','#ffcb9a'][i]
- const coreCol=['#3ca882','#4d8be0','#d87442'][i]
+ const badgeCol=['#9cf5ce','#ffcb9a','#9fd6ff'][i]
+ const coreCol=['#3ca882','#d87442','#4d8be0'][i]
  r(-3,102,6,5,badgeCol);r(-2,101,4,7,badgeCol);r(-1,103,2,2,coreCol)
  if(live&&f){
   const pulse=.32+.22*Math.sin(f*.45+i)
-  c.fillStyle=['rgba(116,245,198,','rgba(118,196,255,','rgba(255,190,130,'][i]+pulse.toFixed(2)+')'
+  c.fillStyle=['rgba(116,245,198,','rgba(255,190,130,','rgba(118,196,255,'][i]+pulse.toFixed(2)+')'
   c.fillRect(-15,97,30,13)
  }
  c.restore()
@@ -466,7 +466,7 @@ export function world(canvas){
   for(let j=0;j<2;j++){
    const ly=(Math.floor(f/2.4)+j*6)%14
    const lx=x+(i===2?-14:14)+Math.sin(f*.25+j*2+i)*6
-   r(lx,92-ly,2,1,['#7ff2c2','#80caff','#ffbe85'][i])
+   r(lx,92-ly,2,1,['#7ff2c2','#ffbe85','#80caff'][i])
   }
  }
  let y=47+Math.round(Math.sin(f/6+i)*1.5)

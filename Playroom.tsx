@@ -8,7 +8,7 @@ import {CountFlow,ClockFlow} from './num'
 import './playroom.css'
 
 const friends=['妙蛙種子','小火龍','傑尼龜'],jobs=['Codex','Antigravity','Claude Code']
-const buddyColors=['#199879','#4a78d6','#d6673d']
+const buddyColors=['#199879','#d6673d','#4a78d6']
 const dailyIcons=[Lamp,Sprout,Mountain,GlassWater,TrainFront,CupSoda,Telescope,Disc3]
 const rugPalettes=[['#2b5962','#438b81','#f4cb7a'],['#8d3d49','#c75748','#ffe78f'],['#39467b','#6573a3','#ffd38e']]
 const petLines=['謝謝鼓勵！','充滿幹勁！','一起加油！']
